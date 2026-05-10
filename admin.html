@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin</title>
+    <style>
+        :root {
+            --bg: #050814;
+            --surface: rgba(15, 23, 42, 0.92);
+            --surface-soft: rgba(255,255,255,0.04);
+            --border: rgba(148, 163, 184, 0.12);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #7dd3fc;
+            --accent-strong: #38bdf8;
+            --radius: 24px;
+            --transition: 0.35s ease;
+            --font: Inter, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 25%),
+                        radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.12), transparent 18%),
+                        var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .topbar h1 {
+            font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+        }
+
+        .topbar a {
+            font-size: 0.95rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 0.85rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.03);
+            transition: transform var(--transition), background-color var(--transition);
+        }
+
+        .topbar a:hover {
+            transform: translateY(-1px);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+        }
+
+        .hero-text {
+            max-width: 780px;
+            margin-bottom: 1.5rem;
+            color: var(--muted);
+        }
+
+        .hero-text strong {
+            color: var(--text);
+        }
+
+        .login-panel {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .login-panel label,
+        .form-grid label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: -0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 0.8rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+            border-radius: 16px;
+            padding: 0.8rem 0.9rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            font: inherit;
+            font-size: 0.95rem;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: var(--bg);
+            padding: 0.95rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 50px rgba(56, 189, 248, 0.18);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.95rem 1.3rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: rgba(56, 189, 248, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .data-grid {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .list-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 20px;
+            padding: 1.25rem 1.35rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .row-meta {
+            display: grid;
+            gap: 0.3rem;
+        }
+
+        .row-meta strong {
+            font-size: 1rem;
+        }
+
+        .row-meta span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: end;
+        }
+
+        .action-btn {
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(255,255,255,0.03);
+            border-radius: 999px;
+            padding: 0.75rem 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition);
+        }
+
+        .action-btn:hover {
+            background: rgba(56, 189, 248, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .message {
+            padding: 1rem 1.1rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            background: rgba(56, 189, 248, 0.08);
+            color: #dbeafe;
+        }
+
+        .error {
+            border-color: rgba(248, 113, 113, 0.28);
+            background: rgba(248, 113, 113, 0.12);
+            color: #fee2e2;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+            z-index: 2000;
+        }
+
+        .modal-card {
+            width: min(500px, 100%);
+            max-height: 80vh;
+            overflow-y: auto;
+            background: rgba(10, 14, 29, 0.98);
+            border-radius: 28px;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            padding: 1.5rem;
+            box-shadow: 0 34px 80px rgba(0,0,0,0.32);
+        }
+
+        .modal-card h2 {
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            display: inline-flex;
+            margin-top: 1.5rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        @media (max-width: 760px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-tabs {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="topbar">
+            <div>
+                <h1>Portfolio Admin</h1>
+                <p class="hero-text">Manage skills and projects directly with Supabase. This interface lets you create, update, and remove items without PHP.</p>
+            </div>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <button class="btn secondary-btn hidden" id="logoutButton">Logout</button>
+                <a href="index.html">Back to portfolio</a>
+            </div>
+        </div>
+
+        <div class="card" id="loginCard">
+            <h2>Admin login</h2>
+            <div class="login-panel">
+                <label for="adminPassword">Secret password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="off">
+                <button class="btn" id="loginButton">Login</button>
+                <div id="loginMessage" class="message hidden"></div>
+            </div>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+            <div class="card">
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-tab="skillsTab">Skills</button>
+                    <button class="tab-btn" data-tab="projectsTab">Projects</button>
+                </div>
+            </div>
+
+            <div id="skillsTab" class="card admin-section">
+                <div class="list-card">
+                    <div class="list-row">
+                        <div>
+                            <strong>Skills</strong>
+                            <span>Update your skill set and reorder display priority.</span>
+                        </div>
+                        <button class="btn secondary-btn" id="newSkillButton">Add new skill</button>
+                    </div>
+                </div>
+
+                <div id="skillsList" class="card-grid"></div>
+            </div>
+
+            <div id="projectsTab" class="card admin-section hidden">
+                <div class="list-card">
+                    <div class="list-row">
+                        <div>
+                            <strong>Projects</strong>
+                            <span>Manage project cards, links, and image paths.</span>
+                        </div>
+                        <button class="btn secondary-btn" id="newProjectButton">Add new project</button>
+                    </div>
+                </div>
+
+                <div id="projectsList" class="card-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div id="modalContent"></div>
+            <button class="btn secondary-btn modal-close" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        const SUPABASE_URL = 'https://cnuiogslmjxfimyiofww.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_-xtI2-fO6Z0tnXUU0R_tfg_JC18nNf3';
+        const ADMIN_SECRET = 'admin123';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const loginCard = document.getElementById('loginCard');
+        const adminPanel = document.getElementById('adminPanel');
+        const loginMessage = document.getElementById('loginMessage');
+        const loginButton = document.getElementById('loginButton');
+        const adminPassword = document.getElementById('adminPassword');
+        const skillsList = document.getElementById('skillsList');
+        const projectsList = document.getElementById('projectsList');
+        const newSkillButton = document.getElementById('newSkillButton');
+        const newProjectButton = document.getElementById('newProjectButton');
+        const logoutButton = document.getElementById('logoutButton');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+        const tabs = document.querySelectorAll('.tab-btn');
+        const skillsTab = document.getElementById('skillsTab');
+        const projectsTab = document.getElementById('projectsTab');
+
+        function showMessage(element, text, isError = false) {
+            element.textContent = text;
+            element.classList.remove('hidden');
+            element.classList.toggle('error', isError);
+        }
+
+        function hideMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        function showAdmin() {
+            loginCard.classList.add('hidden');
+            adminPanel.classList.remove('hidden');
+            logoutButton.classList.remove('hidden');
+            loadSkills();
+            loadProjects();
+        }
+
+        function doLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            loginCard.classList.remove('hidden');
+            adminPanel.classList.add('hidden');
+            logoutButton.classList.add('hidden');
+            loginMessage.classList.add('hidden');
+            adminPassword.value = '';
+        }
+
+        function openModal(html) {
+            modalContent.innerHTML = html;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModalPanel() {
+            modal.classList.add('hidden');
+            modalContent.innerHTML = '';
+        }
+
+        function setActiveTab(tabId) {
+            tabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+            skillsTab.classList.toggle('hidden', tabId !== 'skillsTab');
+            projectsTab.classList.toggle('hidden', tabId !== 'projectsTab');
+        }
+
+        loginButton.addEventListener('click', () => {
+            const value = adminPassword.value.trim();
+            if (value !== ADMIN_SECRET) {
+                showMessage(loginMessage, 'Incorrect password. Try again.', true);
+                return;
+            }
+
+            localStorage.setItem('adminLoggedIn', 'true');
+            showAdmin();
+        });
+
+        if (localStorage.getItem('adminLoggedIn') === 'true') {
+            showAdmin();
+        }
+
+        logoutButton.addEventListener('click', doLogout);
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+
+        closeModal.addEventListener('click', closeModalPanel);
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeModalPanel();
+        });
+
+        newSkillButton.addEventListener('click', () => {
+            openModal(`
+                <h2>Add Skill</h2>
+                <div class="form-grid">
+                    <label>Name</label>
+                    <input type="text" id="skillName" placeholder="HTML, CSS, etc." />
+                    <label>Category</label>
+                    <input type="text" id="skillCategory" placeholder="Frontend, Backend, Design" />
+                    <label>Order</label>
+                    <input type="number" id="skillOrder" placeholder="1" />
+                    <button class="btn" id="saveSkill">Save Skill</button>
+                </div>
+            `);
+            document.getElementById('saveSkill').addEventListener('click', createSkill);
+        });
+
+        newProjectButton.addEventListener('click', () => {
+            openModal(`
+                <h2>Add Project</h2>
+                <div class="form-grid">
+                    <label>Title</label>
+                    <input type="text" id="projectTitle" placeholder="Project title" />
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="4" placeholder="Short description"></textarea>
+                    <label>Links</label>
+                    <textarea id="projectLinks" rows="3" placeholder="View Site|https://example.com"></textarea>
+                    <label>Image</label>
+                    <input type="text" id="projectImage" placeholder="Image URL or path" />
+                    <button class="btn" id="saveProject">Save Project</button>
+                </div>
+            `);
+            document.getElementById('saveProject').addEventListener('click', createProject);
+        });
+
+        async function loadSkills() {
+            const { data, error } = await supabaseClient.from('skills').select('*').order('display_order', { ascending: true });
+            if (error) {
+                skillsList.innerHTML = '<div class="message error">Unable to load skills.</div>';
+                console.error(error);
+                return;
+            }
+
+            skillsList.innerHTML = data.map(skill => `
+                <div class="list-card">
+                    <div class="list-row">
+                        <div class="row-meta">
+                            <strong>${escapeHtml(skill.name)}</strong>
+                            <span>${escapeHtml(skill.category)} · order ${escapeHtml(skill.display_order ?? '')}</span>
+                        </div>
+                        <div class="row-actions">
+                            <button type="button" class="action-btn edit-skill" data-id="${skill.id}" data-name="${escapeHtml(skill.name)}" data-category="${escapeHtml(skill.category)}" data-order="${skill.display_order ?? 0}">Edit</button>
+                            <button type="button" class="action-btn delete-skill" data-id="${skill.id}">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            attachSkillListEvents();
+        }
+
+        async function loadProjects() {
+            const { data, error } = await supabaseClient.from('projects').select('*').order('id', { ascending: false });
+            if (error) {
+                projectsList.innerHTML = '<div class="message error">Unable to load projects.</div>';
+                console.error(error);
+                return;
+            }
+
+            projectsList.innerHTML = data.map(project => `
+                <div class="list-card">
+                    <div class="row-meta">
+                        <strong>${escapeHtml(project.title)}</strong>
+                        <span>${escapeHtml(project.description)}</span>
+                        <span>${escapeHtml(project.links)}</span>
+                    </div>
+                    <div class="row-actions">
+                        <button type="button" class="action-btn edit-project" data-id="${project.id}" data-title="${escapeHtml(project.title)}" data-description="${escapeHtml(project.description)}" data-links="${escapeHtml(project.links)}" data-image="${escapeHtml(project.image)}">Edit</button>
+                        <button type="button" class="action-btn delete-project" data-id="${project.id}">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+            attachProjectListEvents();
+        }
+
+        async function createSkill() {
+            const name = document.getElementById('skillName').value.trim();
+            const category = document.getElementById('skillCategory').value.trim();
+            const display_order = parseInt(document.getElementById('skillOrder').value, 10) || 0;
+
+            if (!name) return;
+            const { error } = await supabaseClient.from('skills').insert([{ name, category, display_order }]);
+            if (error) {
+                const message = `${error.message}${error.details ? ' - ' + error.details : ''}`;
+                alert(`Error saving skill: ${message}`);
+                console.error(error);
+                return;
+            }
+            closeModalPanel();
+            loadSkills();
+        }
+
+        async function createProject() {
+            const title = document.getElementById('projectTitle').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const links = document.getElementById('projectLinks').value.trim();
+            const image = document.getElementById('projectImage').value.trim();
+
+            if (!title || !description) return;
+            const { error } = await supabaseClient.from('projects').insert([{ title, description, links, image }]);
+            if (error) {
+                const message = `${error.message}${error.details ? ' - ' + error.details : ''}`;
+                alert(`Error saving project: ${message}`);
+                console.error(error);
+                return;
+            }
+            closeModalPanel();
+            loadProjects();
+        }
+
+        function editSkill(id, name, category, order) {
+            openModal(`
+                <h2>Edit Skill</h2>
+                <div class="form-grid">
+                    <label>Name</label>
+                    <input type="text" id="skillName" value="${escapeHtml(name)}" />
+                    <label>Category</label>
+                    <input type="text" id="skillCategory" value="${escapeHtml(category)}" />
+                    <label>Order</label>
+                    <input type="number" id="skillOrder" value="${escapeHtml(order)}" />
+                    <button class="btn" id="saveSkill">Save Changes</button>
+                </div>
+            `);
+            document.getElementById('saveSkill').addEventListener('click', async () => {
+                const newName = document.getElementById('skillName').value.trim();
+                const newCategory = document.getElementById('skillCategory').value.trim();
+                const newOrder = parseInt(document.getElementById('skillOrder').value, 10) || 0;
+                const { error } = await supabaseClient.from('skills').update({ name: newName, category: newCategory, display_order: newOrder }).eq('id', id);
+                if (error) {
+                    const message = `${error.message}${error.details ? ' - ' + error.details : ''}`;
+                    alert(`Error updating skill: ${message}`);
+                    console.error(error);
+                    return;
+                }
+                closeModalPanel();
+                loadSkills();
+            });
+        }
+
+        function editProject(id, title, description, links, image) {
+            openModal(`
+                <h2>Edit Project</h2>
+                <div class="form-grid">
+                    <label>Title</label>
+                    <input type="text" id="projectTitle" value="${escapeHtml(title)}" />
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="4">${escapeHtml(description)}</textarea>
+                    <label>Links</label>
+                    <textarea id="projectLinks" rows="3">${escapeHtml(links)}</textarea>
+                    <label>Image</label>
+                    <input type="text" id="projectImage" value="${escapeHtml(image)}" />
+                    <button class="btn" id="saveProject">Save Changes</button>
+                </div>
+            `);
+            document.getElementById('saveProject').addEventListener('click', async () => {
+                const newTitle = document.getElementById('projectTitle').value.trim();
+                const newDescription = document.getElementById('projectDescription').value.trim();
+                const newLinks = document.getElementById('projectLinks').value.trim();
+                const newImage = document.getElementById('projectImage').value.trim();
+                const { error } = await supabaseClient.from('projects').update({ title: newTitle, description: newDescription, links: newLinks, image: newImage }).eq('id', id);
+                if (error) {
+                    alert('Error updating project');
+                    console.error(error);
+                    return;
+                }
+                closeModalPanel();
+                loadProjects();
+            });
+        }
+
+        async function deleteSkill(id) {
+            if (!confirm('Delete this skill?')) return;
+            const { error } = await supabaseClient.from('skills').delete().eq('id', id);
+            if (error) {
+                alert('Could not delete skill');
+                console.error(error);
+                return;
+            }
+            loadSkills();
+        }
+
+        async function deleteProject(id) {
+            if (!confirm('Delete this project?')) return;
+            const { error } = await supabaseClient.from('projects').delete().eq('id', id);
+            if (error) {
+                alert('Could not delete project');
+                console.error(error);
+                return;
+            }
+            loadProjects();
+        }
+
+        function attachSkillListEvents() {
+            skillsList.querySelectorAll('.edit-skill').forEach(button => {
+                button.addEventListener('click', () => {
+                    editSkill(
+                        Number(button.dataset.id),
+                        button.dataset.name,
+                        button.dataset.category,
+                        Number(button.dataset.order)
+                    );
+                });
+            });
+
+            skillsList.querySelectorAll('.delete-skill').forEach(button => {
+                button.addEventListener('click', () => deleteSkill(Number(button.dataset.id)));
+            });
+        }
+
+        function attachProjectListEvents() {
+            projectsList.querySelectorAll('.edit-project').forEach(button => {
+                button.addEventListener('click', () => {
+                    editProject(
+                        Number(button.dataset.id),
+                        button.dataset.title,
+                        button.dataset.description,
+                        button.dataset.links,
+                        button.dataset.image
+                    );
+                });
+            });
+
+            projectsList.querySelectorAll('.delete-project').forEach(button => {
+                button.addEventListener('click', () => deleteProject(Number(button.dataset.id)));
+            });
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return text.toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
